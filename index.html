@@ -1,14 +1,131 @@
 <!DOCTYPE html>
-<html>
-  <title>Tryndamere</title>
+<html lang="en">
 <head>
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon.jpg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tryndamere</title>
+  <!-- Tab icon: Tryndamere's head (square champion tile from Riot's Data Dragon) -->
+  <link rel="icon" type="image/jpeg" href="https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Tryndamere_0.jpg">
+
+  <style>
+    :root {
+      --card-size: 150px;
+      --gap: 2.5rem;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #000;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Blurred + darkened splash art */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -40px; /* hides blurred edges */
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url("https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Tryndamere_0.jpg")
+        center / cover no-repeat;
+      filter: blur(10px);
+      z-index: -1;
+    }
+
+    .services {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--gap);
+      padding: 1.5rem;
+    }
+
+    .service {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      width: var(--card-size);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .service img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      padding: 1.25rem;
+      box-sizing: content-box;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 22px;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service span {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
+
+    .service:hover img,
+    .service:focus-visible img {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .service:focus-visible { outline: none; }
+    .service:focus-visible img { outline: 2px solid #fff; outline-offset: 4px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .service img { transition: none; }
+    }
+  </style>
 </head>
 <body>
 
-<img src="Tryndamere_0.jpg" style="width: 854px; height: auto">
-<a href="https://jellyfin.tryndamere.fr" style="text-decoration: none; color: inherit;">
-  <p>Coucou</p>
-</a>
+  <nav class="services" id="services" aria-label="Services"></nav>
+
+  <script>
+    // ➕ To add a service, copy one line and edit it.
+    // Icons come from the dashboard-icons library: https://github.com/homarr-labs/dashboard-icons
+    // (use the icon's file name, e.g. "sonarr", "prowlarr", "bazarr", "overseerr"...)
+    const services = [
+      { name: "Radarr",      url: "https://radarr.tryndamere.fr",   icon: "radarr" },
+      { name: "Jellyfin",    url: "https://jellyfin.tryndamere.fr", icon: "jellyfin" },
+      { name: "qBittorrent", url: "https://torrent.tryndamere.fr",  icon: "qbittorrent" },
+    ];
+
+    const iconBase = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/";
+    const container = document.getElementById("services");
+
+    for (const s of services) {
+      const a = document.createElement("a");
+      a.className = "service";
+      a.href = s.url;
+
+      const img = document.createElement("img");
+      // Use a full URL in "icon" to override the library, otherwise it's looked up by name
+      img.src = s.icon.startsWith("http") ? s.icon : `${iconBase}${s.icon}.png`;
+      img.alt = "";
+
+      const label = document.createElement("span");
+      label.textContent = s.name;
+
+      a.append(img, label);
+      container.append(a);
+    }
+  </script>
 </body>
 </html>
